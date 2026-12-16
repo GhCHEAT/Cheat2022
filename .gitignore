@@ -1,2 +1,5 @@
-cd ~/cheatff
-nano .gitignore
+.theos/
+packages/
+*.deb
+*.dylib
+.DS_Store
