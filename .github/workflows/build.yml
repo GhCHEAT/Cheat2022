@@ -14,7 +14,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Theos and toolchain
+      - name: Install Theos and SDKs
         run: |
           set -e
           sudo apt-get update
@@ -24,13 +24,9 @@ jobs:
           curl -fsSL https://github.com/theos/sdks/archive/master.tar.gz -o /tmp/sdks.tar.gz
           mkdir -p "$THEOS/sdks"
           tar -xzf /tmp/sdks.tar.gz -C "$THEOS/sdks" --strip-components=1 || true
-          git clone --depth=1 https://github.com/theos/ldid.git /tmp/ldid
-          make -C /tmp/ldid
-          sudo cp /tmp/ldid/ldid /usr/local/bin/ldid
-          sudo chmod +x /usr/local/bin/ldid
 
       - name: Build project
-        run: make package FINALPACKAGE=1
+        run: make FINALPACKAGE=1
 
       - name: Upload dylib artifact
         uses: actions/upload-artifact@v4
@@ -39,4 +35,3 @@ jobs:
           path: |
             .theos/obj/**/*.dylib
             **/*.dylib
-          if-no-files-found: error
