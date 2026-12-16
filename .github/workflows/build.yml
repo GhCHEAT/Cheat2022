@@ -21,10 +21,9 @@ jobs:
           sudo apt-get install -y build-essential clang perl git curl zip
           sudo git clone --recursive https://github.com/theos/theos.git "$THEOS"
           sudo chown -R "$USER:$USER" "$THEOS"
-          git clone https://github.com/Theos/ldid.git /tmp/ldid
-          make -C /tmp/ldid
-          sudo cp /tmp/ldid/ldid /usr/local/bin/ldid
-          sudo chmod +x /usr/local/bin/ldid
+          curl -fsSL https://github.com/theos/ldid/releases/latest/download/ldid_linux_x86_64 -o /tmp/ldid
+          sudo chmod +x /tmp/ldid
+          sudo mv /tmp/ldid /usr/local/bin/ldid
 
       - name: Build project
         run: make package
