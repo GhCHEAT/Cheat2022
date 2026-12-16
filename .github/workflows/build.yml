@@ -2,7 +2,7 @@ name: Build Dylib
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -14,22 +14,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Theos
+      - name: Install Theos and SDKs
         run: |
           set -e
-          sudo apt-get update
-          sudo apt-get install -y build-essential clang perl git curl zip
-          sudo git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          sudo mkdir -p "$THEOS"
           sudo chown -R "$USER:$USER" "$THEOS"
-          curl -fsSL https://github.com/theos/ldid/releases/latest/download/ldid_linux_x86_64 -o /tmp/ldid
-          sudo chmod +x /tmp/ldid
-          sudo mv /tmp/ldid /usr/local/bin/ldid
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
 
       - name: Build project
-        run: make package
+        run: make package FINALPACKAGE=1
 
       - name: Upload dylib artifact
         uses: actions/upload-artifact@v4
         with:
           name: dylib-output
-          path: "**/*.dylib"
+          path: |
+            .theos/obj/**/*.dylib
+            **/*.dylib
+          if-no-files-found: error
