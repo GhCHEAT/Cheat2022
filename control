@@ -1,0 +1,9 @@
+Package: com.k.cheatff
+Name: K Overlay
+Version: 1.0
+Architecture: iphoneos-arm64
+Description: Overlay monocromo con ESP, Aimbot, Silent Aim y Triggerbot.
+Maintainer: K
+Author: K
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 14.0)
