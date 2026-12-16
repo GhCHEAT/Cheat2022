@@ -16,10 +16,15 @@ jobs:
 
       - name: Install Theos
         run: |
+          set -e
           sudo apt-get update
-          sudo apt-get install -y build-essential clang ldid perl git curl zip
+          sudo apt-get install -y build-essential clang perl git curl zip
           sudo git clone --recursive https://github.com/theos/theos.git "$THEOS"
           sudo chown -R "$USER:$USER" "$THEOS"
+          git clone https://github.com/Theos/ldid.git /tmp/ldid
+          make -C /tmp/ldid
+          sudo cp /tmp/ldid/ldid /usr/local/bin/ldid
+          sudo chmod +x /usr/local/bin/ldid
 
       - name: Build project
         run: make package
