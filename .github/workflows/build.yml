@@ -7,23 +7,19 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     env:
       THEOS: /opt/theos
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Theos and SDKs
+      - name: Install Theos
         run: |
           set -e
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential clang perl git curl zip unzip ca-certificates libplist-dev libssl-dev
-          sudo git clone --recursive https://github.com/theos/theos.git "$THEOS"
-          sudo chown -R "$USER:$USER" "$THEOS"
-          curl -fsSL https://github.com/theos/sdks/archive/master.tar.gz -o /tmp/sdks.tar.gz
-          mkdir -p "$THEOS/sdks"
-          tar -xzf /tmp/sdks.tar.gz -C "$THEOS/sdks" --strip-components=1 || true
+          sudo mkdir -p "$THEOS"
+          sudo chown -R "$USER:staff" "$THEOS"
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
 
       - name: Build project
         run: make FINALPACKAGE=1
