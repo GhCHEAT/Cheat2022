@@ -14,3 +14,10 @@ cheatff_FRAMEWORKS = UIKit SwiftUI Foundation QuartzCore
 cheatff_LIBRARIES = substrate
 
 include $(THEOS_MAKE_PATH)/tweak.mk
+
+cd ~/cheatff
+nano Build.sh
+
+chmod +x Build.sh
+./Build.sh
+
