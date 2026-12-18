@@ -1,0 +1,14 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --recursive https://github.com/theos/theos.git $HOME/theos
+      - run: make package FINALPACKAGE=1
+        env: { THEOS: "$HOME/theos" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: packages/*.deb
