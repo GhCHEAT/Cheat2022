@@ -12,26 +12,4 @@ jobs:
     
     steps:
       - name: Checkout
-        uses actions/checkout@v3
-
-      - name: Install Xcode Command Line Tools
-        run: |
-          xcode-select --install || true
-          sleep 20 # Give it time to install if needed
-
-      - name: Install Theos
-        run: |
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          export THEOS=$HOME/theos
-
-      - name: Make executable
-        run: chmod +x Build.sh
-
-      - name: Build
-        run: ./Build.sh
-
-      - name: Upload artifact
-        uses actions/upload-artifact@v4
-        with:
-          name: cheat-dylib
-          path: "*.dylib"
+        uses: actions/checkout@v3
