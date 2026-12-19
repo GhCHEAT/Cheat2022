@@ -1,0 +1,27 @@
+name: Build iOS Cheat
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+
+    - name: Make executable
+      run: chmod +x Build.sh
+
+    - name: Build
+      run: ./Build.sh
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: cheat-dylib
+        path: *.dylib
