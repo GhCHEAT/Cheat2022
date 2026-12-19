@@ -12,4 +12,15 @@ jobs:
     
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses actions/checkout@v3
+
+      - name: Build Framework
+        run: |
+          swift build -c release --arch arm64
+      
+      - name: Upload dylib
+        uses actions/upload-artifact@v3
+        with:
+          name: Cheat2022-dylib
+          # Cambia 'MiCheat.dylib' por el nombre real de tu producto
+          path: .build/release/Cheat2022.dylib 
