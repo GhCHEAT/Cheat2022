@@ -1,4 +1,4 @@
-name: cheat ff2022
+name: Build iOS Cheat
 
 on:
   push:
@@ -13,6 +13,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git /usr/local/theos
+          export THEOS=/usr/local/theos
 
       - name: Make executable
         run: chmod +x Build.sh
