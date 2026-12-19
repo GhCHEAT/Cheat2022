@@ -16,8 +16,8 @@ jobs:
 
       - name: Install Theos
         run: |
-          git clone --recursive https://github.com/theos/theos.git /usr/local/theos
-          export THEOS=/usr/local/theos
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          export THEOS=$HOME/theos
 
       - name: Make executable
         run: chmod +x Build.sh
