@@ -1,25 +1,16 @@
 name: Build iOS Cheat
-
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-
 jobs:
   build:
     runs-on: macos-latest
-    
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Build Framework
-        run: |
-          swift build -c release --arch arm64
-      
-      - name: Upload dylib
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v3
+      - run: swift build -c release --arch arm64
+      - uses: actions/upload-artifact@v4
         with:
           name: Cheat2022-dylib
           path: .build/release/Cheat2022.dylib
