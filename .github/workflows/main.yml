@@ -1,11 +1,33 @@
-    - name: Collect artifacts
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Limpiar salida
+        run: rm -rf out && mkdir -p out
+
+      - name: Build Swift
+        run: swift build -c release --arch arm64 || true
+
+      - name: Build Theos
+        run: make package || true
+
+      - name: Collect artifacts
         run: |
-          mkdir -p out
           find . -name "*.dylib" -not -path "./.git/*" -exec cp -v {} out/ \;
           find . -name "*.deb"   -not -path "./.git/*" -exec cp -v {} out/ \;
           ls -la out
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload
+        uses: actions/upload-artifact@v4
         with:
           name: Cheat2022-dylib
           path: out/
