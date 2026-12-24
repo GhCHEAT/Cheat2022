@@ -1,25 +1,12 @@
-name: Build iOS Cheat
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  build:
-    runs-on: macos-latest
-    
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Build Framework
+    - name: Collect artifacts
         run: |
-          swift build --arch arm64 -c release
-      
-      - name: Upload dylib
-        uses: actions/upload-artifact@v4
+          mkdir -p out
+          find . -name "*.dylib" -not -path "./.git/*" -exec cp -v {} out/ \;
+          find . -name "*.deb"   -not -path "./.git/*" -exec cp -v {} out/ \;
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
         with:
           name: Cheat2022-dylib
-          path: .build/release/Cheat2022.dylib
+          path: out/
+          if-no-files-found: warn
